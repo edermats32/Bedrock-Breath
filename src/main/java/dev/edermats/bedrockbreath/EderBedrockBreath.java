@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -44,7 +45,8 @@ public class EderBedrockBreath implements ModInitializer {
                 heldStack.shrink(1);
                 ItemStack emptyBottle = new ItemStack(Items.GLASS_BOTTLE);
                 if (!player.getInventory().add(emptyBottle)) {
-                    player.drop(emptyBottle, false);
+                    // Inventory full: drop the bottle at the player's feet
+                    world.addFreshEntity(new ItemEntity(world, player.getX(), player.getY(), player.getZ(), emptyBottle));
                 }
             }
 
