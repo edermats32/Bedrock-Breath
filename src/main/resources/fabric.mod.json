@@ -22,16 +22,9 @@
 			"dev.edermats.bedrockbreath.client.BedrockBreathClient"
 		]
 	},
-	"mixins": [
-		"bedrock-breath.mixins.json",
-		{
-			"config": "bedrock-breath.client.mixins.json",
-			"environment": "client"
-		}
-	],
 	"depends": {
-		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.1.2",
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
 		"java": ">=25",
 		"fabric-api": "*"
 	}
